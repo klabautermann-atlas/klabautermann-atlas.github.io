@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klabautermann Atlas</title>
+<meta name="claude:search" content="Marketing landing page for Klabautermann Atlas, a desktop IDE for Android apps without source code. Shows an interactive drawing of the app window, a tabbed showcase of names, findings, method runs and patches, the Screens and Exposure views, a specification and downloads. Dark and cinematic: the camera pulls back from planets of a code map to the app window.">
+<meta name="description" content="Open an APK as a project. Atlas maps the code, recovers names, runs single methods and verifies patches, with evidence for every finding.">
+<meta property="og:title" content="Klabautermann Atlas">
+<meta property="og:description" content="The IDE for Android apps without source code.">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">Klabautermann Atlas</a>
+    <nav aria-label="Page">
+      <a href="#work">How it works</a>
+      <a href="#views">Views</a>
+      <a href="#spec">Specification</a>
+      <a class="button" href="#get">Get Atlas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="hero">
+  <div class="stage">
+    <canvas id="space" role="img" aria-label="The map of a warehouse app: every area of the code is a star system, every class a planet, and libraries are hazy clouds"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="title" id="title">
+      <h1>The IDE for Android apps without source code</h1>
+      <p class="lead">Open an APK as a project. Atlas maps the code, recovers names, runs single methods and verifies patches. Claude does the reading, and every finding shows its evidence.</p>
+      <p class="actions"><a class="button" href="#get">Get Atlas</a><a class="quiet" href="#work">See it at work</a></p>
+    </div>
+    <div class="app" id="app">
+      <div class="a-top"><i></i><i></i><i></i><b>Warehouse 4.2</b>
+        <div class="a-find" id="find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="find-in" type="text" role="combobox" aria-label="Search areas and classes" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" placeholder="Search areas and classes" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <kbd id="find-key">⌘K</kbd>
+          <ul id="find-list" role="listbox" aria-label="Results" hidden></ul>
+        </div>
+      </div>
+      <div class="a-body">
+        <ul class="a-nav" aria-hidden="true" id="a-nav"></ul>
+        <div class="a-areas" role="group" aria-label="Areas of the app" id="areas"></div>
+        <div class="a-code">
+          <div class="a-tabs"><b id="code-name"></b><span role="group" aria-label="Language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="smali" aria-pressed="false">Smali</button></span></div>
+          <pre tabindex="0" aria-label="Source"><code id="code"></code></pre>
+        </div>
+        <div class="a-side" id="dossier" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>What the work looks like</h2>
+    <div class="tabs" role="tablist" aria-label="What you do in Atlas" id="tabs">
+      <button type="button" role="tab" id="tab-names" aria-controls="view-names" aria-selected="true"><b>Recover names</b><span>From clues left in the APK, each with its source</span></button>
+      <button type="button" role="tab" id="tab-specs" aria-controls="view-specs" aria-selected="false"><b>Write down findings</b><span>Facts, conclusions and open questions stay apart</span></button>
+      <button type="button" role="tab" id="tab-run" aria-controls="view-run" aria-selected="false"><b>Run one method</b><span>Your inputs, real results, no need to start the app</span></button>
+      <button type="button" role="tab" id="tab-patch" aria-controls="view-patch" aria-selected="false"><b>Build a patch</b><span>Same checks on the original and on the copy</span></button>
+    </div>
+
+    <div class="app shot">
+      <div class="s-body">
+        <div class="s-view" role="tabpanel" id="view-names" aria-labelledby="tab-names">
+          <div class="s-main s-map"><canvas id="system" role="img" aria-label="One area of a diary app: classes circle a star, each with its restored name and the short name it has in the APK"></canvas></div>
+          <div class="s-side">
+            <small>Dossier</small><strong>DiarySync</strong><p class="mono">b.c.a</p>
+            <p>Sends new entries to the diary server once a day, over Wi-Fi only.</p>
+            <small>Why this name</small>
+            <ul class="why">
+              <li><b>DiarySync</b><em class="seen">seen</em><span>Kotlin metadata</span></li>
+              <li><b>EntryUploader</b><em>inferred</em><span>Uploads Entry objects</span></li>
+            </ul>
+            <small>Connected</small>
+            <p class="row">Entry<span>b.a.d</span></p><p class="row">EntryTable<span>b.e.b</span></p><p class="row">DiaryApi<span>b.c.f</span></p>
+          </div>
+        </div>
+
+        <div class="s-view" role="tabpanel" id="view-specs" aria-labelledby="tab-specs" hidden>
+          <div class="s-main s-doc">
+            <h3>How the PIN lock works</h3>
+            <p class="tags"><em class="ok">Verified</em><em>Revision 3</em></p>
+            <div id="facts" role="group" aria-label="Findings">
+              <h4>Seen in the code</h4>
+              <button type="button" data-lines="6">The PIN is checked on the phone, not on the server.</button>
+              <button type="button" data-lines="2,3">Five wrong tries lock the app for 10 minutes.</button>
+              <h4>Concluded</h4>
+              <button type="button" data-lines="1,7">Clearing the app’s data resets the count of tries.</button>
+              <h4>Still unknown</h4>
+              <button type="button" data-lines="">Whether the server counts wrong tries too.</button>
+            </div>
+          </div>
+          <div class="s-side s-src">
+            <small>Source</small><p class="mono">PinCheck, d.a.c</p>
+            <pre tabindex="0" aria-label="Source of PinCheck"><code id="pin"></code></pre>
+            <p id="pin-say" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="s-view" role="tabpanel" id="view-run" aria-labelledby="tab-run" hidden>
+          <div class="s-main s-chat">
+            <p class="me">Can the loyalty discount ever go above 30 %?</p>
+            <p class="did">Read Discount, ran Discount.of 6 times</p>
+            <p><b>No.</b> It grows by 2 % for every 100 points and stops at 30 %.</p>
+            <div class="runs"><p><span>Points in</span><span>Discount out</span></p><ul id="runs"></ul></div>
+          </div>
+          <div class="s-side">
+            <small>Method</small><strong>Discount.of</strong><p class="mono">e.b.a#a(I)I</p>
+            <small>How it was run</small>
+            <ul class="why">
+              <li><b>JVM</b><em class="seen">6 runs</em><span>Real results on your computer</span></li>
+              <li><b>Static evaluator</b><em class="seen">all branches</em><span>No branch returns more than 30</span></li>
+              <li><b>Device</b><em>not needed</em><span>Runs in the live app through Frida</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="s-view" role="tabpanel" id="view-patch" aria-labelledby="tab-patch" hidden>
+          <div class="s-main s-patch">
+            <h3>Keep the screen on while scanning</h3>
+            <p class="acts" aria-hidden="true"><em class="main">Run on device</em><em>Rebuild</em><em>Verify</em></p>
+            <h4>Recipe</h4>
+            <pre tabindex="0" aria-label="Patch recipe"><code id="recipe"></code></pre>
+            <h4>Verification <em class="ok">verified</em></h4>
+            <div class="check"><p><b>The screen stays on</b><span>must change</span></p><dl><dt>Original</dt><dd>false</dd><dt>Patched</dt><dd class="up">true</dd></dl></div>
+            <div class="check"><p><b>A scan still counts once</b><span>must stay</span></p><dl><dt>Original</dt><dd>1</dd><dt>Patched</dt><dd>1</dd></dl></div>
+          </div>
+          <div class="s-side">
+            <small>Build</small>
+            <ul class="done"><li>Rebuilt from the original APK</li><li>Aligned and signed</li><li>2 of 2 checks passed</li></ul>
+            <small>Changed</small><p class="row">ScanScreen<span>1 method</span></p>
+            <small>Installed on</small><p class="row">Warehouse tablet<span>Android 13</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="views" id="views">
+  <div class="wrap">
+    <article class="screens">
+      <div class="say">
+        <h2>Start from what you can see</h2>
+        <p>Atlas draws the app’s screens without running it. Pick something on the screen and go straight to the code behind it.</p>
+        <div class="behind" id="behind" aria-live="polite"></div>
+      </div>
+      <div class="phone" role="group" aria-label="A screen of a made-up clinic app">
+        <div class="ph-in">
+          <p class="ph-bar"><span>9:41</span><span class="batt"></span></p>
+          <p class="ph-title">Appointments</p>
+          <button type="button" class="visit" data-pick="visit"><i>14<small>Jan</small></i><span><b>Dr. Winter</b>General check-up, 9:30</span></button>
+          <div class="visit"><i>22<small>Jan</small></i><span><b>Dr. Brook</b>Follow-up, 14:00</span></div>
+          <div class="visit"><i>5<small>Feb</small></i><span><b>Dr. Winter</b>Vaccination, 8:45</span></div>
+          <button type="button" class="note" data-pick="results"><b>Your blood test is ready</b>Open results</button>
+          <button type="button" class="book" data-pick="book">Book a visit</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="flow">
+      <div class="say">
+        <h2>See every way in and out</h2>
+        <p>What can start the app’s code from outside, and which servers it talks to. This health diary promises privacy, so follow each field to the request that carries it.</p>
+      </div>
+      <div class="chart" id="flow">
+        <svg aria-hidden="true" id="flow-lines"></svg>
+        <div class="col"><h3>Ways in</h3>
+          <p data-n="link"><b>Any app can open New entry</b>Exported screen, no permission</p>
+          <p data-n="share"><b>Any app can share a photo</b>Lands in a new entry</p>
+          <p data-n="alarm"><b>Only the system can remind</b>Evening alarm opens New entry</p>
+        </div>
+        <div class="col mid"><h3>Health diary</h3>
+          <p data-n="entry"><b>New entry</b>Text, mood, photo</p>
+          <p data-n="sync"><b>DiarySync</b>Once a day, over Wi-Fi</p>
+          <p data-n="crash"><b>Crash log</b>Phone model, app version</p>
+        </div>
+        <div class="col"><h3>Sends data to</h3>
+          <p data-n="own"><b>sync.diary.example</b>Text of the entry and mood</p>
+          <p data-n="third"><b>reports.crash.example</b>Another company</p>
+          <p data-n="none" class="no"><b>Photos</b>No path to any request found</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="ask">
+      <div class="say">
+        <h2>Ask, and check the answer</h2>
+        <p>Claude works through the same tools you do: the map, the source, method runs, patches and devices. You see what it read, what it ran, and what it could not find out.</p>
+        <p>Answers are saved as specifications. Atlas tells you when the code behind one has changed.</p>
+      </div>
+      <div class="panel chat">
+        <p class="me">What does each byte from the weather sensor mean?</p>
+        <p class="did">Read 6 classes, ran Decoder.read twice</p>
+        <p>The sensor sends five bytes. The app turns them into one reading:</p>
+        <dl class="bytes">
+          <div style="--n:2"><dt>00 D6</dt><dd><b>21.4 °C</b>Temperature, tenths of a degree</dd></div>
+          <div><dt>2D</dt><dd><b>45 %</b>Humidity</dd></div>
+          <div><dt>5A</dt><dd><b>90 %</b>Battery</dd></div>
+          <div class="q"><dt>00</dt><dd><b>Unknown</b>Received, never used</dd></div>
+        </dl>
+        <p>The meaning of the last byte can’t be told from this code.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="uses" id="uses">
+  <div class="wrap">
+    <h2>Who works with it</h2>
+    <dl>
+      <div><dt>Security testers</dt><dd>List what other apps and links can reach, and hand over findings that point to a line.</dd></div>
+      <div><dt>Reverse engineers</dt><dd>Get from thousands of short names to the few classes that matter, and keep what you learned.</dd></div>
+      <div><dt>Privacy researchers</dt><dd>Show which data leaves the phone, in which request, and who receives it.</dd></div>
+      <div><dt>Integration developers</dt><dd>Write a client for a device or service that has no documentation.</dd></div>
+      <div><dt>Teams without the source</dt><dd>Recover how your own old app works, and fix it, when only the last build is left.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="spec" id="spec">
+  <div class="wrap">
+    <h2>Specification</h2>
+    <div class="sheet">
+      <div><h3>Input</h3><dl>
+        <dt>Opens</dt><dd>APK files, a base with its splits, and <code>.xapk</code>, <code>.apks</code> and <code>.apkm</code> bundles</dd>
+        <dt>Reads</dt><dd>Java from JADX and smali from apktool, with text search across the code</dd>
+        <dt>Names from</dt><dd>Kotlin metadata, Room, layouts, JNI symbols, enums, reflection and string constants</dd>
+        <dt>Libraries</dt><dd>Recognised by their code, not their package name. What can’t be placed stays marked as unknown</dd>
+      </dl></div>
+      <div><h3>Execution</h3><dl>
+        <dt>Runs in</dt><dd>A static evaluator for DEX bytecode, a JVM on your computer, or the live app through Frida</dd>
+        <dt>Watches</dt><dd>Method calls with arguments and results, app storage and logs</dd>
+        <dt>Limits</dt><dd>A run proves the inputs you gave it, not every input. What a server decides can’t be seen from the app</dd>
+      </dl></div>
+      <div><h3>Patches</h3><dl>
+        <dt>Changes</dt><dd>Constants, return values, method bodies and whole classes, in smali, Java or Kotlin</dd>
+        <dt>Builds</dt><dd>An aligned and signed copy, splits included</dd>
+      </dl></div>
+      <div><h3>Working with it</h3><dl>
+        <dt>Claude</dt><dd>Connected through MCP</dd>
+        <dt>Exports</dt><dd>Class mapping for JADX, the ways in and out, and specifications in Markdown</dd>
+        <dt>Included</dt><dd>Java runtime, apktool, JADX, apksigner and adb</dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="name">
+  <canvas id="sea" role="img" aria-label="A sailing ship with one lit lantern on the night sea"></canvas>
+  <div class="wrap">
+    <h2>Who is the Klabautermann?</h2>
+    <p>Sailors on the Baltic and the North Sea told of a small spirit who lived inside the ship. He knew every plank of it, and knocked on the hull when something was wrong.</p>
+    <p>A finished app is a sealed hull too. Atlas is the one aboard who knows the inside.</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <div>
+      <h2>Get Atlas</h2>
+      <p class="lead" id="get-say">The first public build is being prepared. Downloads will appear here.</p>
+    </div>
+    <ul id="downloads"></ul>
+    <dl>
+      <div><dt>Your data</dt><dd>The app file stays on your computer. Atlas sends fingerprints of the code to its library server to recognise known libraries, and Claude receives the code it reads for you.</dd></div>
+      <div><dt>Your responsibility</dt><dd>Use Atlas on apps you wrote, apps you were hired to test, or where the licence or local law allows it.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#main">Klabautermann Atlas</a>
+    <nav aria-label="Footer"><a href="#work">How it works</a><a href="#views">Views</a><a href="#uses">Who it’s for</a><a href="#spec">Specification</a><a href="#get">Get Atlas</a></nav>
+    <p>Android is a trademark of Google LLC. The windows are drawn after the real Atlas. All apps shown on this page are made up.</p>
+  </div>
+</footer>
+<script src="site.js?v=12"></script>
+</body>
+</html>
